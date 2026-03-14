@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "bw-retry-downloader"
+dynamic = ["version"]
+description = "轻量级重试下载器，专为爬虫工程师设计"
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.9"
+authors = [
+    { name = "77bw" },
+]
+keywords = ["downloader", "retry", "scraper", "crawler", "spider"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.9",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP",
+]
+dependencies = [
+    "requests>=2.25.0",
+]
+
+[project.optional-dependencies]
+redis = ["redis>=3.0.0"]
+dev = [
+    "pytest>=7.0",
+    "pytest-cov",
+]
+
+[project.urls]
+Homepage = "https://github.com/77bw/bw-retry-downloader"
+Repository = "https://github.com/77bw/bw-retry-downloader"
+Issues = "https://github.com/77bw/bw-retry-downloader/issues"
+
+[tool.hatch.version]
+path = "src/bw_retry_downloader/__init__.py"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/bw_retry_downloader"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
